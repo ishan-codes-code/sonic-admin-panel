@@ -1,7 +1,9 @@
 // ⚠️ DO NOT EDIT HERE — source: https://github.com/ishan-codes-code/backend-sonic/blob/main/src/infrastructure/database/schema.ts
 
-import { pgTable, uuid, varchar, boolean, timestamp, text, integer, uniqueIndex, index, primaryKey, type AnyPgColumn } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, boolean, timestamp, text, integer, uniqueIndex, index, primaryKey, pgEnum, type AnyPgColumn } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
+
+export const userRoleEnum = pgEnum('user_role', ['user', 'admin']);
 
 export const users = pgTable('users', {
   id: uuid('id').defaultRandom().primaryKey(),
@@ -10,6 +12,7 @@ export const users = pgTable('users', {
   passwordHash: varchar('password_hash', { length: 255 }).notNull(),
   emailVerified: boolean('email_verified').default(false),
   favoritesPlaylistId: uuid('favorites_playlist_id').references((): AnyPgColumn => playlist.id, { onDelete: 'set null' }),
+  role: userRoleEnum('role').default('user').notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
