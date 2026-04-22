@@ -23,12 +23,17 @@ export async function loginProcedure(input: LoginInput) {
     throw new Error("Invalid credentials");
   }
 
-  // 3. Check role (Only Admin)
+  // 3. Check email verification
+  if (!user.emailVerified) {
+    throw new Error("Please verify your email before signing in");
+  }
+
+  // 4. Check role (Only Admin)
   if (user.role !== "admin") {
     throw new Error("Unauthorized: Admin access required");
   }
 
-  // 4. Create session
+  // 5. Create session
   await setSession({
     userId: user.id,
     role: user.role as any,
