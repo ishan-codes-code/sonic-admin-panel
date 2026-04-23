@@ -5,6 +5,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+import { TRPCReactProvider } from "@/trpc/client";
+
 const fontMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 
@@ -19,17 +21,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={fontMono.variable}>
-      <body
-        className="antialiased font-mono"
-      >
-        <ThemeProvider>
-          <TooltipProvider>
-            {children}
-            <Toaster />
-          </TooltipProvider>
-        </ThemeProvider>
-      </body>
-    </html>
+    <TRPCReactProvider>
+      <html lang="en" suppressHydrationWarning className={fontMono.variable}>
+        <body
+          className="antialiased font-mono"
+        >
+          <ThemeProvider>
+            <TooltipProvider>
+              {children}
+              <Toaster />
+            </TooltipProvider>
+          </ThemeProvider>
+        </body>
+      </html>
+
+    </TRPCReactProvider>
   );
 }
