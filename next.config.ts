@@ -1,11 +1,19 @@
 import type { NextConfig } from "next";
+import withPWAInit from "@ducanh2912/next-pwa";
+
+const withPWA = withPWAInit({
+  dest: "public",
+  disable: process.env.NODE_ENV === "development",
+  register: true,
+});
 
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
-  allowedDevOrigins: [
-    "10.137.70.82",
-  ],
+  turbopack: {},
+  // allowedDevOrigins: [
+  //   "10.137.70.82",
+  // ],
 };
 
-export default nextConfig;
+export default withPWA(nextConfig);

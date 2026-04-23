@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { z } from "zod";
 import Link from "next/link";
 import { 
   Settings, 
@@ -19,17 +20,45 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import { RetryButton } from "./_components/retry-button";
 
 export const metadata: Metadata = {
   title: "Dashboard",
 };
 
-async function getConfig() {
+const AppConfigSchema = z.object({
+  maintenance: z.object({
+    enabled: z.boolean(),
+    message: z.string().optional(),
+  }),
+  native: z.object({
+    version: z.string(),
+    minRequiredVersion: z.string(),
+    forceUpdate: z.boolean(),
+    updateUrl: z.string().url(),
+  }),
+  ota: z.object({
+    version: z.string(),
+    force: z.boolean(),
+    message: z.string().optional(),
+  }),
+});
+
+async function getConfig(): Promise<z.infer<typeof AppConfigSchema> | null> {
   const URL = "https://raw.githubusercontent.com/ishan-codes-code/app-config-sonic/main/app-config.json";
   try {
     const res = await fetch(URL, { cache: "no-store" });
     if (!res.ok) throw new Error("Failed to fetch config");
-    return res.json();
+    
+    const json = await res.json();
+    const result = AppConfigSchema.safeParse(json);
+    
+    if (!result.success) {
+      console.error("Config validation failed:", result.error.format());
+      return null;
+    }
+    
+    return result.data;
   } catch (error) {
     console.error(error);
     return null;
@@ -49,9 +78,7 @@ export default async function Home() {
             <p className="text-zinc-400 text-sm">
               The remote configuration service is currently unavailable. Please try again later.
             </p>
-            <Button variant="outline" className="border-white/10 hover:bg-white/5">
-              Retry
-            </Button>
+            <RetryButton />
           </CardContent>
         </Card>
       </div>

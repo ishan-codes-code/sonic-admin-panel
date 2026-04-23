@@ -175,7 +175,7 @@ export function SongDetailView({ songId }: SongDetailViewProps) {
         </div>
       </div>
 
-      <Card className="overflow-hidden border-white/5 `bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.22),transparent_35%),linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))] shadow-2xl backdrop-blur-xl">
+      <Card className="overflow-hidden border-white/5 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.22),transparent_35%),linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.015))] shadow-2xl backdrop-blur-xl">
         <CardContent className="space-y-6 p-3 sm:p-5 lg:space-y-8 lg:p-8">
           <div className="grid gap-4 sm:gap-6 xl:grid-cols-[320px_1fr] xl:gap-8">
             <div className="relative overflow-hidden border border-white/8 bg-black/30">

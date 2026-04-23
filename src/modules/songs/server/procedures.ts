@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { baseProcedure, createTRPCRouter } from "@/trpc/init";
+import { baseProcedure, createTRPCRouter, protectedProcedure, adminProcedure } from "@/trpc/init";
 import { db } from "@/db";
 import { songs, songArtists, artists } from "@/db/schema";
 import { and, asc, desc, eq, gte, ilike, inArray, lte } from "drizzle-orm";
@@ -28,7 +28,7 @@ const parseStartOfDay = (value?: string) => {
     return undefined;
   }
 
-  date.setHours(0, 0, 0, 0);
+  date.setUTCHours(0, 0, 0, 0);
   return date;
 };
 
@@ -42,7 +42,7 @@ const parseEndOfDay = (value?: string) => {
     return undefined;
   }
 
-  date.setHours(23, 59, 59, 999);
+  date.setUTCHours(23, 59, 59, 999);
   return date;
 };
 
@@ -86,7 +86,7 @@ export const songsRouter = createTRPCRouter({
           .leftJoin(songArtists, eq(songArtists.songId, songs.id))
           .where(whereConditions.length > 0 ? and(...whereConditions) : undefined)
           .groupBy(songs.id, songs.createdAt)
-          .orderBy(desc(songs.createdAt))
+          .orderBy(desc(songs.createdAt), desc(songs.id))
           .limit(limit + 1)
           .offset(offset);
 
@@ -191,7 +191,7 @@ export const songsRouter = createTRPCRouter({
         },
       };
     }),
-  delete: baseProcedure
+  delete: adminProcedure
     .input(
       z.object({
         id: z.string().uuid(),
