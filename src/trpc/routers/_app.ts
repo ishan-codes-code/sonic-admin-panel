@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { baseProcedure, createTRPCRouter } from '../init';
+import { songsRouter } from '@/modules/songs/server/procedures';
 
 export const appRouter = createTRPCRouter({
     hello: baseProcedure
@@ -13,6 +14,7 @@ export const appRouter = createTRPCRouter({
                 greeting: `hello ${opts.input.text}`,
             };
         }),
+    songs: songsRouter,
 });
 
 // export type definition of API

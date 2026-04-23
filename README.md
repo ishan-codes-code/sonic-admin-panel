@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎵 Sonic Admin Panel
 
-## Getting Started
+A premium, high-performance administration dashboard for the Sonic application ecosystem. Built with the latest Next.js features and a focus on speed, type-safety, and elegant UI/UX.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **API**: [tRPC](https://trpc.io/) (End-to-end type safety)
+- **Database**: [PostgreSQL](https://www.postgresql.org/) (via [Neon](https://neon.tech/))
+- **ORM**: [Drizzle ORM](https://orm.drizzle.team/)
+- **UI Components**: [Shadcn UI](https://ui.shadcn.com/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **State Management**: [TanStack Query v5](https://tanstack.com/query/latest)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **App Configuration**: Remote management of application settings (Maintenance mode, Native versions, OTA updates).
+- **Song Management**: 
+    - Full-featured data table with server-side pagination.
+    - Advanced filtering (by artist, date, duration).
+    - Instant search across track names.
+    - Full-screen cover artwork preview with glassmorphism effects.
+- **Modern Navigation**: Responsive sidebar/header with active route highlighting and mobile-optimized hamburger menu.
+- **Performance**: Server-side rendering (SSR) for initial data with client-side hydration for instant interactions.
+- **Authentication**: Modular role-based admin authentication system.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Development
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js 18+ 
+- Neon Database URL
+- R2 Storage Credentials (for song assets)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/ishan-codes-code/sonic-admin-panel.git
+   ```
 
-## Deploy on Vercel
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Environment Variables**:
+   Create a `.env` file in the root directory:
+   ```env
+   DATABASE_URL=your_neon_db_url
+   # Add other required variables
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+## 🏗️ Project Structure
+
+- `src/app`: Next.js App Router (Pages and Layouts)
+- `src/modules`: Feature-based modular architecture
+- `src/components/ui`: Reusable shadcn UI components
+- `src/db`: Database schema and connection setup
+- `src/trpc`: tRPC router and client configuration
+
+---
+
+Built with ❤️ by the Sonic Team.
